@@ -32,7 +32,7 @@ const overflow = p => p.evaluate(() => {
   const W = document.documentElement.clientWidth, bad = []
   for (const el of document.querySelectorAll('main:not([hidden]) *, .ovl:not([hidden]) *')) {
     if (el.closest('[hidden]') || (el.checkVisibility && !el.checkVisibility({ visibilityProperty: true }))) continue
-    if (['muki', 'tMuki', 'tBg', 'bell', 'crack'].includes(el.id) || el.closest('svg') || el.closest('#endShot')) continue
+    if (['muki', 'tMuki', 'tBg', 'bell'].includes(el.id) || el.closest('svg') || el.closest('#endShot')) continue
     const r = el.getBoundingClientRect(); if (r.width && (r.right > W + 2 || r.left < -2)) bad.push((el.id || el.className || el.tagName) + ':' + Math.round(r.left) + '-' + Math.round(r.right))
   }
   return { sw: document.documentElement.scrollWidth, W, bad: bad.slice(0, 5) }
@@ -68,6 +68,10 @@ await t('応援を消すと怒られる（誤爆でイライラが上がる）',
   const s = await p.evaluate(() => ({ wrong: km.st.stats.wrong, g: km.st.gauge }))
   expect(s.wrong === 1 && s.g > r.g0, JSON.stringify({ ...r, ...s }))
 })
+await t('筋トレ中は上げた絵と下ろした絵が入れ替わる', async () => {
+  const r = await p.evaluate(async () => { const st = km.st; st.ph = 'set'; st.phT = 3; const seen = new Set(); for (let i = 0; i < 24; i++) { st.t += 0.1; await new Promise(r => setTimeout(r, 60)); seen.add(document.querySelector('#muki').src.split('/').pop().split('.')[0]) } return [...seen] })
+  expect(r.includes('k_lift') && r.includes('k_lift2'), JSON.stringify(r)); return r
+})
 await t('チャットを見る前ぶれがあり、読まれた悪口でイライラが跳ねる', async () => {
   const r = await p.evaluate(() => {
     const st = km.st; let look = 0, hit = 0, jump = 0
@@ -76,9 +80,11 @@ await t('チャットを見る前ぶれがあり、読まれた悪口でイラ�
   })
   expect(r.look >= 4 && r.hit >= 1 && r.jump >= 12, JSON.stringify(r)); return r
 })
-await t('キレる: ダンベルが飛んで画面が割れ、結果にとどめのコメント', async () => {
+await t('キレる: 振りかぶって床に叩きつけ、カメラが倒れて、結果にとどめのコメント', async () => {
   await p.evaluate(() => { km.st.gauge = 99.9; km.KM.tick(km.st, 1); })
-  await p.waitForSelector('#crack.on', { timeout: 8000 }); await p.screenshot({ path: ROOT + '/shots/crack.png' })
+  await p.waitForFunction(() => document.querySelector('#muki').src.includes('k_raise'), null, { timeout: 4000 }); await p.screenshot({ path: ROOT + '/shots/raise.png' })
+  await p.waitForSelector('#video.slam', { timeout: 4000 }); await p.waitForTimeout(150); await p.screenshot({ path: ROOT + '/shots/slam.png' })
+  await p.waitForSelector('#video.fall', { timeout: 4000 }); await p.waitForTimeout(900); await p.screenshot({ path: ROOT + '/shots/fall.png' })
   await toEnd(p)
   const r = await p.evaluate(() => ({ title: document.querySelector('#rTitle').textContent, sec: document.querySelector('#rSec').textContent, btn: ['#bAgain', '#bPost', '#tmSupport', '#tmHome'].map(s => !!document.querySelector(s)) }))
   expect(r.title && /\d:\d\d/.test(r.sec) && r.btn.every(Boolean), JSON.stringify(r)); return r

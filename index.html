@@ -11,12 +11,12 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="キレる前に消せ 筋肉配信のモデレーター">
 <meta property="og:description" content="悪いコメントだけ消せ。読まれたらイライラが跳ねる。キレたらダンベルが飛んでくる。">
-<meta property="og:image" content="https://tom3games.com/play/kinniku-moderator/og.png?v=1">
+<meta property="og:image" content="https://tom3games.com/play/kinniku-moderator/og.png?v=2">
 <meta property="og:url" content="https://tom3games.com/play/kinniku-moderator/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="キレる前に消せ 筋肉配信のモデレーター">
 <meta name="twitter:description" content="悪いコメントだけ消せ。キレたらダンベルが飛んでくる。">
-<meta name="twitter:image" content="https://tom3games.com/play/kinniku-moderator/og.png?v=1">
+<meta name="twitter:image" content="https://tom3games.com/play/kinniku-moderator/og.png?v=2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230e0f12'/%3E%3Cpath d='M8 26h6v12H8zM16 20h6v24h-6zM22 29h20v6H22zM42 20h6v24h-6zM50 26h6v12h-6z' fill='%23c8ff3c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,12 +65,16 @@ button{font-family:inherit;color:inherit;font-size:inherit;border:0;background:n
 #vein{position:absolute;right:30px;top:10px;width:30px;height:30px;opacity:0;transition:opacity .2s}
 #video::after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 0 rgba(255,60,40,0);transition:box-shadow .3s}
 #video.red::after{box-shadow:inset 0 0 50px 10px rgba(255,40,20,.55)}
-/* 投げる */
-#bell{position:absolute;left:50%;top:50%;width:30%;transform:translate(-50%,-50%) scale(.2);opacity:0;pointer-events:none;z-index:5}
-#bell.fly{animation:fly .5s cubic-bezier(.5,0,.9,.6) forwards}
-@keyframes fly{0%{opacity:1;transform:translate(-50%,-30%) scale(.25) rotate(0)}100%{opacity:1;transform:translate(-50%,-50%) scale(5) rotate(200deg)}}
-#crack{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:0}
-#crack.on{opacity:1}
+/* 床に叩きつける: 白く光って揺れ、カメラが横に倒れる。ダンベルが画面の下を転がる */
+#video.slam::before{content:'';position:absolute;inset:0;z-index:4;background:#fff;animation:flashw .25s ease-out forwards;pointer-events:none}
+@keyframes flashw{from{opacity:.75}to{opacity:0}}
+#video.fall .bg,#video.fall #muki{animation:fall .9s cubic-bezier(.5,0,.8,.4) forwards}
+@keyframes fall{to{transform:translateX(-50%) rotate(-14deg) translateY(12%)}}
+#video.fall .bg{animation-name:fallbg}
+@keyframes fallbg{to{transform:rotate(-14deg) scale(1.25) translateY(10%)}}
+#bell{position:absolute;left:-20%;bottom:1%;width:17%;opacity:0;pointer-events:none;z-index:5}
+#bell.roll{animation:roll 1.6s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes roll{0%{opacity:1;transform:translateX(0) rotate(0)}100%{opacity:1;transform:translateX(780%) rotate(720deg)}}
 #ended{position:absolute;inset:0;background:#000;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:var(--dim);z-index:6}
 
 #chan{flex:none;display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line)}
@@ -131,7 +135,8 @@ button{font-family:inherit;color:inherit;font-size:inherit;border:0;background:n
 #endShot{position:relative;width:min(100%,420px);aspect-ratio:16/9;flex:none;overflow:hidden;border-radius:8px;background:#000;margin-top:40px}
 #endShot img{position:absolute}
 #endShot .bg{inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.6)}
-#endShot .mk{left:50%;bottom:-30%;height:130%;transform:translateX(-50%)}
+#endShot .mk{left:50%;bottom:-30%;height:130%;transform:translateX(-50%) rotate(-14deg)}
+#endShot .bg{transform:rotate(-14deg) scale(1.25)}
 #endShot svg{position:absolute;inset:0;width:100%;height:100%}
 #endShot span{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.7);padding:2px 8px;font-weight:800;font-size:11px;color:var(--dim);border-radius:3px}
 #endCard{width:min(100%,420px);flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
@@ -179,11 +184,10 @@ button{font-family:inherit;color:inherit;font-size:inherit;border:0;background:n
     <div id="chan"><div class="ava"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10h3v4H2zM6 8h3v8H6zM9 11h6v2H9zM15 8h3v8h-3zM19 10h3v4h-3z" fill="#c8ff3c"/></svg></div><b id="chName"></b><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 5.3a5.5 5.5 0 0 1-7.4 6.6L5.6 20.6a2 2 0 0 1-2.8-2.8l8.7-8.7a5.5 5.5 0 0 1 6.6-7.4l-3.3 3.3.9 2.6 2.6.9z"/></svg><span id="youL"></span></small></div>
     <div id="chat"><svg id="eye" viewBox="0 0 30 20" aria-hidden="true"><path d="M1 10C6 2 24 2 29 10 24 18 6 18 1 10z" fill="none" stroke="#c8ff3c" stroke-width="2"/><circle cx="15" cy="10" r="4.5" fill="#c8ff3c"/></svg><div id="hint" hidden><span id="hintT"></span><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M9 3a2 2 0 0 1 4 0v8l6 1.5a2 2 0 0 1 1.5 2.3L19 23H9l-5-7 2-1.5 3 2.5z" fill="#c8ff3c"/></svg></div></div>
   </div>
-  <svg id="crack" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width=".5" opacity=".9"><path d="M50 30 30 2M50 30 78 0M50 30 100 22M50 30 96 60M50 30 64 100M50 30 22 100M50 30 0 64M50 30 0 18"/><path d="M42 26 46 36 56 37 58 26 50 20zM34 18 38 40 60 46 68 24 52 10z" stroke-width=".35"/></g></svg>
 </main>
 
 <main id="vEnd" class="view" hidden>
-  <div id="endShot"><img class="bg" id="eBg" alt=""><img class="mk" id="eMk" alt=""><svg viewBox="0 0 100 56" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width=".4" opacity=".85"><path d="M52 22 34 0M52 22 80 0M52 22 100 16M52 22 92 56M52 22 22 56M52 22 0 40M52 22 0 8"/><path d="M44 18 48 28 58 27 60 18 52 13z"/></g></svg><span id="eEnded"></span></div>
+  <div id="endShot"><img class="bg" id="eBg" alt=""><img class="mk" id="eMk" alt=""><span id="eEnded"></span></div>
   <div id="endCard">
     <div id="rTitle"></div>
     <div id="rTime"><b id="rSec"></b><small id="rBest"></small></div>
@@ -218,12 +222,12 @@ button{font-family:inherit;color:inherit;font-size:inherit;border:0;background:n
   },15000);
 })();
 </script>
-<script src="tm.js?v=1" data-game="kinniku-moderator"></script>
-<script src="sfx.js?v=1"></script>
-<script src="sound.js?v=1"></script>
-<script src="data.js?v=1"></script>
-<script src="core.js?v=1"></script>
-<script src="game.js?v=1"></script>
-<script src="support.js?v=1" data-ja="プロテイン" data-en="a protein shake"></script>
+<script src="tm.js?v=2" data-game="kinniku-moderator"></script>
+<script src="sfx.js?v=2"></script>
+<script src="sound.js?v=2"></script>
+<script src="data.js?v=2"></script>
+<script src="core.js?v=2"></script>
+<script src="game.js?v=2"></script>
+<script src="support.js?v=2" data-ja="プロテイン" data-en="a protein shake"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@ window.__jsUp = true
 ;(function () {
   const D = window.KM_DATA, KM = window.KM
   const $ = s => document.querySelector(s)
-  const V = '?v=1'
+  const V = '?v=2'
   const Q = new URLSearchParams(location.search)
   let L = Q.get('lang') === 'en' ? 'en' : Q.get('lang') === 'ja' ? 'ja' : (() => { try { return localStorage.getItem('km_lang') } catch (e) { return null } })() || (/^ja/i.test(navigator.language || 'ja') ? 'ja' : 'en')
   const U = () => D.UI[L]
@@ -11,7 +11,7 @@ window.__jsUp = true
   const IMG = {}
   const loadImg = n => new Promise(res => { if (IMG[n]) return res(); const im = new Image(); im.onload = () => { IMG[n] = im; res() }; im.onerror = () => { console.error('img ' + n); res() }; im.src = src(n) })
   const FIRST = ['bg', 'k_talk']
-  const LATER = ['k_lift', 'k_look', 'k_happy', 'k_annoyed', 'k_angry', 'k_throw', 'dumbbell']
+  const LATER = ['k_lift', 'k_lift2', 'k_look', 'k_happy', 'k_annoyed', 'k_angry', 'k_raise', 'k_slam', 'dumbbell']
 
   // ---- 文言 ----
   function applyLang() {
@@ -32,11 +32,11 @@ window.__jsUp = true
   $('#bMute').onclick = () => { Snd.setMute(!Snd.muted); muteIco(); if (!Snd.muted && st && !st.over) bgmOn(true) }
 
   // ---- 状態 ----
-  let st = null, raf = 0, last = 0, acc = 0, face = 'k_talk', faceUntil = 0, capUntil = 0, hinted = false, ending = false
+  let lastRep = -1, st = null, raf = 0, last = 0, acc = 0, face = 'k_talk', faceUntil = 0, capUntil = 0, hinted = false, ending = false
   const rows = new Map()
   const COLORS = ['#c8ff3c', '#4ab8ff', '#ffb23c', '#ff7ab8', '#9d8cff', '#5ef0c8', '#ffd84a']
   function setFace(n, ms) { face = n; faceUntil = ms ? performance.now() + ms : 0; const m = $('#muki'); if (!m.src.includes(n + '.webp')) m.src = src(n) }
-  function baseFace() { return st.ph === 'set' ? 'k_lift' : st.ph === 'look' ? 'k_look' : st.gauge >= 72 ? 'k_angry' : st.gauge >= 42 ? 'k_annoyed' : 'k_talk' }
+  function baseFace() { return st.ph === 'set' ? (Math.floor(st.t / 0.55) % 2 ? 'k_lift2' : 'k_lift') : st.ph === 'look' ? 'k_look' : st.gauge >= 72 ? 'k_angry' : st.gauge >= 42 ? 'k_annoyed' : 'k_talk' }
   function cap(s, hit) { const c = $('#cap'); c.textContent = s; c.hidden = false; c.classList.toggle('hit', !!hit); capUntil = performance.now() + 2200 }
   function fmt(t) { t = Math.floor(t); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0') }
 
@@ -84,6 +84,8 @@ window.__jsUp = true
     $('#meter i').style.height = st.gauge + '%'; $('#meter').classList.toggle('hot', st.gauge >= 70); $('#video').classList.toggle('red', st.gauge >= 80)
     $('#vein').style.opacity = st.gauge >= 42 ? Math.min(1, (st.gauge - 30) / 40) : 0
     if (!faceUntil || now > faceUntil) setFace(baseFace())
+    // 筋トレ中: 上げるたびにうめく
+    if (st.ph === 'set') { const rep = Math.floor(st.t / 1.1); if (rep !== lastRep) { lastRep = rep; Sfx('rep') } }
     if (capUntil && now > capUntil) { $('#cap').hidden = true; capUntil = 0 }
     $('#chat').classList.toggle('look', st.ph === 'look')
     if (st.over && !ending) rage()
@@ -92,19 +94,23 @@ window.__jsUp = true
     if (e.k === 'new') { addRow(e.c); Sfx('new') }
     else if (e.k === 'say') cap(e.s, /rude|kana|fake|spam|slyHit|wrongDel/.test(e.kind))
     else if (e.k === 'look') { Sfx('look'); setFace('k_look') }
-    else if (e.k === 'set') { Sfx('set'); setFace('k_lift') }
+    else if (e.k === 'set') { Sfx('set'); faceUntil = 0 }
     else if (e.k === 'happy') { Sfx('happy'); setFace('k_happy', 1000); flash(e.c, 'ok') }
     else if (e.k === 'hit') { Sfx('hit'); setFace(st.gauge >= 60 ? 'k_angry' : 'k_annoyed', 1300); flash(e.c, 'hit'); const m = $('#muki'); m.classList.remove('shake'); void m.offsetWidth; m.classList.add('shake') }
   }
   function flash(c, k) { const el = rows.get(c.id); if (!el) return; el.classList.remove(k); void el.offsetWidth; el.classList.add(k) }
 
-  // ---- キレる: ダンベルが飛んでくる ----
+  // ---- キレる: 頭の上に振りかぶって、床に叩きつける。揺れでカメラが倒れ、ダンベルが転がっていく ----
   async function rage() {
-    ending = true; Sfx('throw'); bgmOn(false)
-    setFace('k_throw', 99999)
-    const b = $('#bell'); b.src = src('dumbbell'); b.classList.remove('fly'); void b.offsetWidth; await wait(250); b.classList.add('fly')
-    await wait(480); $('#crack').classList.add('on'); document.body.animate([{ transform: 'translate(0,0)' }, { transform: 'translate(-10px,6px)' }, { transform: 'translate(8px,-6px)' }, { transform: 'translate(0,0)' }], { duration: 300 })
-    await wait(900); $('#ended').hidden = false
+    ending = true; bgmOn(false); Sfx('raise')
+    setFace('k_raise', 99999)
+    await wait(750)
+    setFace('k_slam', 99999); Sfx('slam')
+    const v = $('#video'); v.classList.add('slam')
+    document.body.animate([{ transform: 'translate(0,0)' }, { transform: 'translate(-12px,10px)' }, { transform: 'translate(10px,-8px)' }, { transform: 'translate(-6px,4px)' }, { transform: 'translate(0,0)' }], { duration: 380 })
+    const b = $('#bell'); b.src = src('dumbbell'); b.classList.remove('roll'); void b.offsetWidth; b.classList.add('roll')
+    await wait(650); v.classList.add('fall')
+    await wait(1300); $('#ended').hidden = false
     await wait(1100); showEnd()
   }
   const wait = ms => new Promise(r => setTimeout(r, ms * (window.__kmFast ? 0.05 : 1)))
@@ -117,7 +123,7 @@ window.__jsUp = true
     const u = U(), r = KM.rank(st)
     if (!again) lastBest = best(Math.floor(st.t))
     $('#vPlay').hidden = true; $('#vEnd').hidden = false; $('#bLang').hidden = false
-    $('#eBg').src = src('bg'); $('#eMk').src = src('k_throw')
+    $('#eBg').src = src('bg'); $('#eMk').src = src('k_slam')
     $('#rTitle').textContent = L === 'ja' ? r.ja : r.en
     $('#rSec').textContent = fmt(st.t)
     $('#rBest').textContent = u.best + ' ' + fmt(lastBest.b)
@@ -138,7 +144,7 @@ window.__jsUp = true
     ending = false; hinted = false; acc = 0; rows.clear()
     for (const el of [...document.querySelectorAll('#chat .c')]) el.remove()
     $('#vTitle').hidden = true; $('#vEnd').hidden = true; $('#vPlay').hidden = false; $('#bLang').hidden = true
-    $('#ended').hidden = true; $('#crack').classList.remove('on'); $('#bell').classList.remove('fly'); $('#cap').hidden = true
+    $('#ended').hidden = true; $('#video').classList.remove('slam', 'fall'); $('#bell').classList.remove('roll'); $('#cap').hidden = true
     $('#vBg').src = src('bg'); setFace('k_talk')
     // 新しい9件まで（画面の大きさで難しさが変わらないように）。小さい画面で上にはみ出した物は prune で消える
     window.TM && TM.start()

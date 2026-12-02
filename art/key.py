@@ -15,7 +15,7 @@ def key(src, size=None):
     return im.resize(size, Image.LANCZOS) if size else im
 def save(im, n, q=80):
     im.save(OUT + n + '.webp', quality=q, method=6); print(n, im.size, os.path.getsize(OUT + n + '.webp') // 1024, 'KB')
-for n in ['k_talk', 'k_lift', 'k_look', 'k_happy', 'k_annoyed', 'k_angry', 'k_throw']:
+for n in ['k_talk', 'k_lift', 'k_lift2', 'k_look', 'k_happy', 'k_annoyed', 'k_angry', 'k_throw', 'k_raise', 'k_slam']:
     save(key(RAW + '/' + n + '.png', (640, 960)), n, 78)
 db = key(RAW + '/dumbbell.png'); db = db.crop(db.getbbox()); db.thumbnail((420, 420)); save(db, 'dumbbell', 82)
 bg = Image.open(RAW + '/bg.png').convert('RGB'); bg.thumbnail((1280, 1280)); save(bg, 'bg', 76)
