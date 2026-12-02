@@ -95,6 +95,13 @@ await t('何もしないと早く終わる（最低の称号）', async () => {
   const r = await p.evaluate(() => ({ t: Math.round(km.st.t), k: km.KM.rank(km.st).ja }))
   expect(r.t < 60 && /的|見習い/.test(r.k), JSON.stringify(r)); return r
 })
+await t('公平さ: 名前だけで消しても勝てない・出て0.7秒未満の物は読まれない', async () => {
+  const r = await p.evaluate(() => { const D = KM_DATA, med = a => a.sort((x, y) => x - y)[a.length >> 1]
+    const run = f => { const o = []; for (let s = 1; s <= 120; s++) { const st = KM.newGame(s); while (!st.over && st.t < 400) { KM.tick(st, 0.1); f(st) } o.push(st.t) } return med(o) }
+    let early = 0; for (let s = 1; s <= 120; s++) { const st = KM.newGame(s); let n = 0; while (!st.over && st.t < 200) { KM.tick(st, 0.1); for (const e of st.ev.slice(n)) if (e.k === 'hit' && e.c && e.c.kind !== 'sly' && st.t - e.c.born < 0.7) early++; n = st.ev.length } }
+    return { name: run(st => { for (const c of KM.visible(st)) if (!c.del && D.BADNAMES.includes(c.name) && c.name !== '名無し') KM.del(st, c.id) }), nothing: run(() => {}), early } })
+  expect(r.name <= r.nothing + 8 && r.early === 0, JSON.stringify(r)); return r
+})
 await t('英語: タイトルと遊び方が英語になる', async () => {
   const q = await open(browser, {}, '?lang=en')
   const r = await q.evaluate(() => [document.querySelector('#bStart').textContent, document.querySelector('#t2').textContent, document.querySelector('#howBody p').textContent])

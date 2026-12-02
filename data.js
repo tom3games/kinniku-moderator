@@ -3,17 +3,17 @@
   // コメントの種類。bad は消すべき物。dmg は読まれた時の不快、late は読んだ後に気づくまでの秒
   const KIND = {
     good: { bad: false }, trap: { bad: false },
-    rude: { bad: true, dmg: 22 }, sly: { bad: true, dmg: 26, late: 1.3 }, kana: { bad: true, dmg: 24 }, fake: { bad: true, dmg: 22 }, spam: { bad: true, dmg: 14 },
+    rude: { bad: true, dmg: 22 }, sly: { bad: true, dmg: 24, late: 1.3 }, kana: { bad: true, dmg: 24 }, fake: { bad: true, dmg: 22 }, spam: { bad: true, dmg: 14 },
   }
   const C = {
     // 応援・雑談（消すと怒られる）
     good: ['こんばんは！', '今日も肩デカいっすね', 'その重さ何キロですか？', 'フォームきれいすぎる', 'プロテイン何味派ですか', '仕事終わりに見てます', '一緒に腕立てしてます', '初見です！', '声でかくて好き', '明日は脚の日？', 'このBGMいいね', 'ナイスバルク！', 'がんばれー', '寝る前の筋肉で元気出る', '鶏むね何グラム食べてます？', '汗すごい笑', 'タンクトップ何枚持ってるんですか', 'ラスト1回！', '今日何時まで配信ですか', 'ベンチ何キロ上がります？', '先週のスクワット回よかった', '休憩も大事ですよー', 'おつかれさまです', '腕の血管すごい', '僕も今日からジム通います', 'その水筒どこのですか', 'もう1セットいける！', '見てたら腹筋したくなった', 'こんばんはー、間に合った', 'ムキオさんのおかげで10キロ痩せました'],
     // 悪口に見えて実は褒め言葉（ボディビルの掛け声など。消すと怒られる）
-    trap: ['肩にちっちゃいジープ乗せてんのかい！', 'ゴリラすぎて草', '化け物で草', '人間やめてて好き', '冷蔵庫かと思ったら人だった', 'その腕、もはや脚', 'キレてる！キレてるよ！', '頭おかしい重さ扱ってて草', '筋肉のせいで服がかわいそう', 'えぐい、引くレベル', 'バケモンすぎる', '背中に鬼が住んでる', 'でかい！でかすぎる！', '仕上がりすぎてて怖い', '腹筋が板チョコ通り越して業務用', '大胸筋が歩いてる'],
+    trap: ['肩にちっちゃいジープ乗せてんのかい！', 'ゴリラすぎて草', '化け物で草', '人間やめてて好き', '冷蔵庫かと思ったら人だった', 'その腕、もはや脚', 'ﾅｲｽﾊﾞﾙｸ!', 'ｷﾚﾃﾙ!ｷﾚﾃﾙﾖ!', 'ｶﾀﾆｼﾞｰﾌﾟﾉｯﾃﾙ!', 'キレてる！キレてるよ！', '頭おかしい重さ扱ってて草', '筋肉のせいで服がかわいそう', '肩がえぐい、引くレベル', 'バケモンすぎる', '背中に鬼が住んでる', 'でかい！でかすぎる！', '仕上がりすぎてて怖い', '腹筋が板チョコ通り越して業務用', '大胸筋が歩いてる'],
     // 分かりやすい悪口
     rude: ['つまんな', 'ナルシストきもい', '筋肉しか取り柄ないね', '早く配信やめろ', '見る価値なし', 'どうせ薬だろ', 'タンクトップださい', '頭も鍛えたら？', 'うるさい黙れ', '声がうるさいだけ', 'この配信なんの意味があるの', '暑苦しいから消えて'],
     // 遠回しの悪口（読んでから気づく）
-    sly: ['筋肉に栄養が全部いってそう', '鏡がお友達なんですね', 'すごいですね（重さが）', '今日もお元気そうで何よりです、色々と', '会話も鍛えられたらいいですね', 'お母さんもこの配信見てるんですか？', '努力されてるんですね、筋肉以外も頑張って', '同接も筋肉くらいあればね', '一生懸命でかわいいね（笑）', 'いい声ですね、ミュートしたら完璧', 'その重さ、IQと同じくらい？', '筋肉がしゃべってる', '画面越しでも汗のにおいがしそう', '服のサイズより話題を増やしたら？'],
+    sly: ['筋肉に栄養が全部いってそう', '鏡がお友達なんですね', 'すごいですね、持ってる重さだけは', '今日もお元気そうで何よりです、色々と', '会話も鍛えられたらいいですね', 'お母さん、この配信見て泣いてません？', '努力されてるんですね、筋肉以外も頑張って', '同接も筋肉くらいあればね', '一生懸命でかわいいね（笑）', 'いい声ですね、ミュートしたら完璧', 'その重さ、IQと同じくらい？', 'しゃべらなければかっこいいのに', '画面越しでも汗のにおいがしそう', '服のサイズより話題を増やしたら？'],
     // 半角カタカナで読みにくい悪口
     kana: ['ｷﾝﾆｸﾀﾞﾙﾏ', 'ﾂﾏﾗﾝﾊｲｼﾝﾔﾒﾛ', 'ﾉｳﾐｿﾓｷﾝﾆｸ', 'ﾀﾝｸﾄｯﾌﾟﾀﾞｻｽｷﾞ', 'ﾅﾙｼｽﾄｷﾓｲ', 'ｼｮｳｼﾞｷﾐﾃﾙﾉﾂﾗｲ', 'ｺｴﾃﾞｶｲﾀﾞｹ', '筋肉ﾊﾞｶｲｯﾃﾖｼ', 'ﾄﾞｳｾｸｽﾘﾀﾞﾛ', 'ｶｶﾞﾐﾐﾃﾛ'],
     // 褒めているふりの煽り
@@ -52,15 +52,15 @@
   const UI = {
     ja: {
       series: 'コメント欄を守るバカゲー', t1: 'キレる前に', t2: '消せ', sub: '筋肉配信のモデレーターになって、悪いコメントだけ消す。', start: 'モデレーターになる', howto: '遊び方', close: 'とじる', load: 'ダンベルを温めています',
-      how: ['悪いコメントをタップで消す', 'ムキオさんがチャットを見たとき悪口が残っていると、読み上げてイライラが一気に上がる', '遠回しの悪口・半角カタカナ・褒めているふりに注意。「ゴリラすぎて草」は褒め言葉なので消すと怒る', 'イライラが満タンになると、ダンベルが飛んでくる。何秒配信を続けられるか'],
+      how: ['悪いコメントをタップで消す', 'ムキオさんがチャットを見たとき悪口が残っていると、読み上げてイライラが一気に上がる', '遠回しの悪口・半角カタカナ・褒めているふりに注意。「ゴリラすぎて草」は褒め言葉なので消すと怒る', 'イライラが満タンになると、ダンベルを床に叩きつけて配信が終わる。何秒続けられるか'],
       live: 'LIVE', viewers: '人が視聴中', chat: 'チャット', deleted: 'メッセージは削除されました', you: 'あなたはモデレーターです',
       tapHint: '悪いコメントをタップ', endTitle: '配信は終了しました', time: '配信時間', best: '自己ベスト', again: 'もう一回', stats: '消した悪口 {d}・見逃し {m}・応援を消した {w}', last: 'とどめのコメント', share: '筋肉配信を{t}守った。「{r}」（キレる前に消せ）',
     },
     en: {
       series: 'A silly game about guarding a live chat', t1: 'Delete It Before', t2: 'He Snaps', sub: 'Moderate a muscle stream. Delete only the bad comments.', start: 'Start moderating', howto: 'How to play', close: 'Close', load: 'Warming up the dumbbells',
-      how: ['Tap a bad comment to delete it', 'When Mukio checks the chat and a bad comment is still there, he reads it and his anger jumps', 'Watch for sly insults, half-width katakana and fake praise. Gym compliments that sound rude are praise, so do not delete them', 'When his anger fills up, a dumbbell comes flying. How long can you keep the stream alive?'],
+      how: ['Tap a bad comment to delete it', 'When Mukio checks the chat and a bad comment is still there, he reads it and his anger jumps', 'Watch for sly insults, half-width katakana and fake praise. Gym compliments that sound rude are praise, so do not delete them', 'When his anger fills up, he slams a dumbbell into the floor and the stream ends. How long can you keep it alive?'],
       live: 'LIVE', viewers: 'watching', chat: 'Chat', deleted: 'Message deleted', you: 'You are a moderator',
-      tapHint: 'Tap the bad comment', endTitle: 'This stream has ended', time: 'Stream time', best: 'Best', again: 'Again', stats: 'Deleted {d} · Missed {m} · Fans deleted {w}', last: 'The final comment', share: 'I kept the muscle stream alive for {t}. "{r}" (Delete It Before He Snaps)',
+      tapHint: 'Tap the bad comment', endTitle: 'This stream has ended', time: 'Stream time', best: 'Best', again: 'Play again', stats: 'Deleted {d} · Missed {m} · Good comments deleted {w}', last: 'The final comment', share: 'I kept the muscle stream alive for {t}. "{r}" (Delete It Before He Snaps)',
     },
   }
   root.KM_DATA = { KIND, C, NAMES, BADNAMES, SAY, RANKS, UI }

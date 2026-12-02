@@ -6,17 +6,17 @@
 <link rel="canonical" href="https://tom3games.com/play/kinniku-moderator/">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>キレる前に消せ | 筋肉配信のモデレーターになってアンチコメントを消すゲーム</title>
-<meta name="description" content="筋トレ配信のモデレーターになって、流れてくるアンチコメントだけをタップで消すゲーム。遠回しの悪口・半角カタカナ・褒めているふりの煽りに気をつけて。「ゴリラすぎて草」は褒め言葉なので消すと怒られる。配信者がキレたらダンベルが飛んでくる。何秒配信を続けられるか。無料・スマホのブラウザで遊べる。">
+<meta name="description" content="筋トレ配信のモデレーターになって、流れてくるアンチコメントだけをタップで消すゲーム。遠回しの悪口・半角カタカナ・褒めているふりの煽りに気をつけて。「ゴリラすぎて草」は褒め言葉なので消すと怒られる。配信者がキレたらダンベルを床に叩きつける。何秒配信を続けられるか。無料・スマホのブラウザで遊べる。">
 <meta name="theme-color" content="#0e0f12">
 <meta property="og:type" content="website">
 <meta property="og:title" content="キレる前に消せ 筋肉配信のモデレーター">
-<meta property="og:description" content="悪いコメントだけ消せ。読まれたらイライラが跳ねる。キレたらダンベルが飛んでくる。">
-<meta property="og:image" content="https://tom3games.com/play/kinniku-moderator/og.png?v=2">
+<meta property="og:description" content="悪いコメントだけ消せ。読まれたらイライラが跳ねる。キレたらダンベルを床に叩きつける。">
+<meta property="og:image" content="https://tom3games.com/play/kinniku-moderator/og.png?v=3">
 <meta property="og:url" content="https://tom3games.com/play/kinniku-moderator/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="キレる前に消せ 筋肉配信のモデレーター">
-<meta name="twitter:description" content="悪いコメントだけ消せ。キレたらダンベルが飛んでくる。">
-<meta name="twitter:image" content="https://tom3games.com/play/kinniku-moderator/og.png?v=2">
+<meta name="twitter:description" content="悪いコメントだけ消せ。キレたらダンベルを床に叩きつける。">
+<meta name="twitter:image" content="https://tom3games.com/play/kinniku-moderator/og.png?v=3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230e0f12'/%3E%3Cpath d='M8 26h6v12H8zM16 20h6v24h-6zM22 29h20v6H22zM42 20h6v24h-6zM50 26h6v12h-6z' fill='%23c8ff3c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,11 +58,11 @@ button{font-family:inherit;color:inherit;font-size:inherit;border:0;background:n
 #cap{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);max-width:92%;width:max-content;background:rgba(0,0,0,.72);padding:3px 10px;font-weight:800;font-size:clamp(13px,3.7vw,16px);line-height:1.35;text-align:center;border-radius:4px}
 #cap.hit{color:#ffd0c8}
 /* イライラ: 右端の縦の目盛り。上がるほど赤く */
-#meter{position:absolute;right:8px;top:12px;bottom:12px;width:16px;background:rgba(0,0,0,.55);border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.18)}
+#meter{position:absolute;right:8px;top:52px;bottom:12px;width:16px;background:rgba(0,0,0,.55);border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.18)}
 #meter i{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(0deg,#ffb23c,#ff4b3a 60%,#ff1f4b);transition:height .25s}
 #meter.hot{animation:hot .5s ease-in-out infinite alternate}
 @keyframes hot{to{box-shadow:0 0 14px #ff4b3a}}
-#vein{position:absolute;right:30px;top:10px;width:30px;height:30px;opacity:0;transition:opacity .2s}
+#vein{position:absolute;right:30px;top:50px;width:30px;height:30px;opacity:0;transition:opacity .2s}
 #video::after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 0 rgba(255,60,40,0);transition:box-shadow .3s}
 #video.red::after{box-shadow:inset 0 0 50px 10px rgba(255,40,20,.55)}
 /* 床に叩きつける: 白く光って揺れ、カメラが横に倒れる。ダンベルが画面の下を転がる */
@@ -222,12 +222,12 @@ button{font-family:inherit;color:inherit;font-size:inherit;border:0;background:n
   },15000);
 })();
 </script>
-<script src="tm.js?v=2" data-game="kinniku-moderator"></script>
-<script src="sfx.js?v=2"></script>
-<script src="sound.js?v=2"></script>
-<script src="data.js?v=2"></script>
-<script src="core.js?v=2"></script>
-<script src="game.js?v=2"></script>
-<script src="support.js?v=2" data-ja="プロテイン" data-en="a protein shake"></script>
+<script src="tm.js?v=3" data-game="kinniku-moderator"></script>
+<script src="sfx.js?v=3"></script>
+<script src="sound.js?v=3"></script>
+<script src="data.js?v=3"></script>
+<script src="core.js?v=3"></script>
+<script src="game.js?v=3"></script>
+<script src="support.js?v=3" data-ja="プロテイン" data-en="a protein shake"></script>
 </body>
 </html>

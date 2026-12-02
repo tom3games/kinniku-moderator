@@ -3,7 +3,7 @@ window.__jsUp = true
 ;(function () {
   const D = window.KM_DATA, KM = window.KM
   const $ = s => document.querySelector(s)
-  const V = '?v=2'
+  const V = '?v=3'
   const Q = new URLSearchParams(location.search)
   let L = Q.get('lang') === 'en' ? 'en' : Q.get('lang') === 'ja' ? 'ja' : (() => { try { return localStorage.getItem('km_lang') } catch (e) { return null } })() || (/^ja/i.test(navigator.language || 'ja') ? 'ja' : 'en')
   const U = () => D.UI[L]
@@ -44,7 +44,7 @@ window.__jsUp = true
     const b = document.createElement('button'); b.className = 'c'; b.dataset.id = c.id
     const av = document.createElement('span'); av.className = 'av'; av.style.background = COLORS[(c.name.charCodeAt(0) + c.id) % COLORS.length]; av.textContent = c.name.slice(0, 1)
     const p = document.createElement('p'); const nm = document.createElement('i'); nm.textContent = c.name; p.append(nm, document.createTextNode(c.txt))
-    b.append(av, p); b.onclick = () => tapDel(c.id)
+    b.append(av, p); b.onpointerdown = () => tapDel(c.id); b.onclick = () => tapDel(c.id)   // 押した瞬間に消す（次の行が来て位置がずれる前に）
     $('#chat').appendChild(b); rows.set(c.id, b)
   }
   // 画面の上に半分以上はみ出した行は「流れて見えなくなった」扱い（配信者ももう読まない）
@@ -59,9 +59,9 @@ window.__jsUp = true
     if (!st || st.over) return
     const c = KM.del(st, id); if (!c) return
     Sfx('del'); const el = rows.get(id); if (!el) return
-    el.classList.add('del'); const p = el.querySelector('p'); p.textContent = U().deleted
+    el.style.minHeight = el.offsetHeight + 'px'; el.classList.add('del'); const p = el.querySelector('p'); p.textContent = U().deleted   // 高さを保って上の行を動かさない
     if (!c.bad) Sfx('wrong')
-    if (!hinted) { hinted = true; $('#hint').hidden = true }
+    if (!hinted && c.bad) { hinted = true; $('#hint').hidden = true }
   }
   function hint() {
     if (hinted || st.t > 25) { $('#hint').hidden = true; for (const x of document.querySelectorAll('.c.tut')) x.classList.remove('tut'); return }
