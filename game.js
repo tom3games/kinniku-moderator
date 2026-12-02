@@ -5,7 +5,7 @@ window.__jsUp = true
   const $ = s => document.querySelector(s)
   const V = '?v=3'
   const Q = new URLSearchParams(location.search)
-  let L = Q.get('lang') === 'en' ? 'en' : Q.get('lang') === 'ja' ? 'ja' : (() => { try { return localStorage.getItem('km_lang') } catch (e) { return null } })() || (/^ja/i.test(navigator.language || 'ja') ? 'ja' : 'en')
+  let L = 'ja' // 英語版は出さない（コメントの遊びが日本語のみ・2026-12-03 本人）
   const U = () => D.UI[L]
   const src = n => 'img/' + n + '.webp' + V
   const IMG = {}
@@ -20,14 +20,13 @@ window.__jsUp = true
     $('#bStart').textContent = u.start; $('#bHow').setAttribute('aria-label', u.howto); $('#howBtn').textContent = u.close; $('#loadT').textContent = u.load
     $('#viewL').textContent = u.viewers; $('#youL').textContent = u.you; $('#hintT').textContent = u.tapHint; $('#ended').textContent = u.endTitle; $('#eEnded').textContent = u.endTitle
     $('#chName').textContent = L === 'ja' ? 'ムキオの筋肉ちゃんねる' : "Mukio's Muscle Channel"
-    $('#bAgain').textContent = u.again; $('#bLang').textContent = L === 'ja' ? 'EN' : 'JA'
+    $('#bAgain').textContent = u.again
     const b = $('#howBody'); b.innerHTML = ''
     const h = document.createElement('h2'); h.textContent = u.howto; b.appendChild(h)
     for (const t of u.how) { const p = document.createElement('p'); p.textContent = t; b.appendChild(p) }
     if (st && st.over && !$('#vEnd').hidden) showEnd(true)
     typeof placeTitle === 'function' && placeTitle()
   }
-  $('#bLang').onclick = () => { L = L === 'ja' ? 'en' : 'ja'; try { localStorage.setItem('km_lang', L) } catch (e) {} applyLang() }
   function muteIco() { $('#bMute').style.opacity = Snd.muted ? 0.45 : 1 }
   $('#bMute').onclick = () => { Snd.setMute(!Snd.muted); muteIco(); if (!Snd.muted && st && !st.over) bgmOn(true) }
 
@@ -122,7 +121,7 @@ window.__jsUp = true
     cancelAnimationFrame(raf)
     const u = U(), r = KM.rank(st)
     if (!again) lastBest = best(Math.floor(st.t))
-    $('#vPlay').hidden = true; $('#vEnd').hidden = false; $('#bLang').hidden = false
+    $('#vPlay').hidden = true; $('#vEnd').hidden = false
     $('#eBg').src = src('bg'); $('#eMk').src = src('k_slam')
     $('#rTitle').textContent = L === 'ja' ? r.ja : r.en
     $('#rSec').textContent = fmt(st.t)
@@ -143,7 +142,7 @@ window.__jsUp = true
     st = KM.newGame(Number(Q.get('seed')) || (Date.now() % 1e9))
     ending = false; hinted = false; acc = 0; rows.clear()
     for (const el of [...document.querySelectorAll('#chat .c')]) el.remove()
-    $('#vTitle').hidden = true; $('#vEnd').hidden = true; $('#vPlay').hidden = false; $('#bLang').hidden = true
+    $('#vTitle').hidden = true; $('#vEnd').hidden = true; $('#vPlay').hidden = false
     $('#ended').hidden = true; $('#video').classList.remove('slam', 'fall'); $('#bell').classList.remove('roll'); $('#cap').hidden = true
     $('#vBg').src = src('bg'); setFace('k_talk')
     // 新しい9件まで（画面の大きさで難しさが変わらないように）。小さい画面で上にはみ出した物は prune で消える

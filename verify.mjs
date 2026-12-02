@@ -102,17 +102,16 @@ await t('公平さ: 名前だけで消しても勝てない・出て0.7秒未満
     return { name: run(st => { for (const c of KM.visible(st)) if (!c.del && D.BADNAMES.includes(c.name) && c.name !== '名無し') KM.del(st, c.id) }), nothing: run(() => {}), early } })
   expect(r.name <= r.nothing + 8 && r.early === 0, JSON.stringify(r)); return r
 })
-await t('英語: タイトルと遊び方が英語になる', async () => {
+await t('英語版は出さない: ?lang=en でも日本語・言語ボタンが無い', async () => {
   const q = await open(browser, {}, '?lang=en')
-  const r = await q.evaluate(() => [document.querySelector('#bStart').textContent, document.querySelector('#t2').textContent, document.querySelector('#howBody p').textContent])
-  await q.close(); expect(r[0] === 'Start moderating' && r[1] === 'He Snaps' && !/[ぁ-ん]/.test(r[2]), r.join('|'))
+  const r = await q.evaluate(() => [document.querySelector('#bStart').textContent, document.querySelector('#howBody p').textContent, !!document.querySelector('#bLang')])
+  await q.close(); expect(/[ぁ-ん]/.test(r[0] + r[1]) && !r[2], r.join('|'))
 })
-await t('遊んでいる間は言語ボタンを出さない', async () => { await p.click('#bAgain'); expect(!(await p.isVisible('#bLang'))) })
 await t('エラーなし（ここまで）', async () => { expect(p.errs.length === 0, p.errs.join('|')) })
 await p.close()
 
 await t('スタート画面の人物が題名とボタンの間に収まる（日英・広告が後から入っても）', async () => {
-  for (const q of ['?lang=ja', '?lang=en']) for (const [w, h] of [[375, 667], [360, 640], [430, 932]]) {
+  for (const q of ['?lang=ja']) for (const [w, h] of [[375, 667], [360, 640], [430, 932]]) {
     const pg = await open(browser, { viewport: { width: w, height: h } }, q)
     await pg.evaluate(() => { const d = document.createElement('div'); d.style.cssText = 'height:126px;flex:none'; document.querySelector('#vTitle').appendChild(d) }); await pg.waitForTimeout(700)
     const r = await pg.evaluate(() => { const c = document.querySelector('#tMuki').getBoundingClientRect(), tb = document.querySelector('.tBottom').getBoundingClientRect(); let tx = 0; for (const e of document.querySelectorAll('.tTop h1 span,.tTop h1 em')) { const rg = document.createRange(); rg.selectNodeContents(e); for (const q of rg.getClientRects()) tx = Math.max(tx, q.bottom) } return { top: Math.round(c.top), tx: Math.round(tx), bot: Math.round(c.bottom), tb: Math.round(tb.top), h: Math.round(c.height) } })
