@@ -1,0 +1,16 @@
+- snd/bgm.mp3: Funky Hip Hop Lofi Jam / omfgdude / CC0
+- snd/tick1.mp3: 51 UI sound effects (buttons, switches and clicks) / Kenney / CC0
+- snd/tick2.mp3: 51 UI sound effects (buttons, switches and clicks) / Kenney / CC0
+- snd/del1.mp3: Swishes Sound Pack / artisticdude / CC0
+- snd/del2.mp3: Swishes Sound Pack / artisticdude / CC0
+- snd/del3.mp3: Swishes Sound Pack / artisticdude / CC0
+- snd/clang1.mp3: 100 CC0 SFX / rubberduck / CC0
+- snd/clang2.mp3: 100 CC0 SFX / rubberduck / CC0
+- snd/crack.mp3: 75 CC0 breaking / falling / hit sfx / rubberduck / CC0
+- snd/drop.mp3: 75 CC0 breaking / falling / hit sfx / rubberduck / CC0
+- snd/hit.mp3: 75 CC0 breaking / falling / hit sfx / rubberduck / CC0
+- snd/gr_01〜04.mp3（1発ずつに切り出し）: Little Grunts / crueltyinc / CC0
+- snd/end.mp3: 85 Short music jingles / Kenney / CC0
+- snd/good.mp3: 85 Short music jingles / Kenney / CC0
+- snd/best.mp3: 85 Short music jingles / Kenney / CC0
+- snd/pop.mp3: 3 Pop Sounds / wubitog / CC0
